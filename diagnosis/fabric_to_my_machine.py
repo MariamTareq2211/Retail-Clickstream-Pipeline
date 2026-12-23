@@ -217,6 +217,8 @@ def build_queries(
         FROM {schema}.{events_table} AS f
         JOIN {schema}.dim_event_type AS d ON d.event_type_key = f.event_type_key
         WHERE f.is_bot = 0 AND f.product_id <> -1
+          AND EXISTS (SELECT 1 FROM {schema}.dim_product AS p
+                      WHERE p.product_id = f.product_id AND p.is_current = 1)
           AND d.event_type_name IN ('view', 'cart', 'purchase')
         ORDER BY f.{timestamp_column}, f.user_key, f.product_id, d.event_type_name
     """
