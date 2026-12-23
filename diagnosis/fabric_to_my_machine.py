@@ -49,12 +49,20 @@ from sqlalchemy.engine import Engine
 # Connection settings
 # ---------------------------------------------------------------------------
 
-FABRIC_TENANT_ID = "6a713771-0d54-4a6c-bbfd-fcba6c85d290"
-USER_EMAIL = "2401526@rst.edu.eg"
-SERVER = (
-    "oe3xc2subvwevo757s5gzbossa-nby64cvvc6benanjye2rzyyu34"
-    ".datawarehouse.fabric.microsoft.com"
-)
+def _load_env() -> None:
+    env = Path(__file__).resolve().parents[1] / ".env"
+    if env.exists():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            if "=" in line:
+                key, value = line.split("=", 1)
+                os.environ.setdefault(key.strip(), value.strip())
+
+
+_load_env()
+
+FABRIC_TENANT_ID = os.environ["FABRIC_TENANT_ID"]
+USER_EMAIL = os.environ["USER_EMAIL"]
+SERVER = os.environ["SERVER"]
 DATABASE = "Retail_Clickstream_Lakehouse"
 
 # SQL Server driver constant for passing an Azure AD access token through pyodbc.
@@ -64,6 +72,7 @@ SQL_COPT_SS_ACCESS_TOKEN = 1256
 # change upstream fails loudly here instead of silently breaking TF-IDF later.
 PRODUCT_COLUMNS = (
     "product_id",
+    "COALESCE(CAST(category_id AS VARCHAR(20)), 'Unknown') AS category_id",
     "category_code",
     "category_level1",
     "category_level2",
@@ -197,17 +206,19 @@ def build_queries(
     products_query = f"""
         SELECT {", ".join(PRODUCT_COLUMNS)}
         FROM {schema}.{products_table}
-        WHERE is_current = 1
+        WHERE is_current = 1 AND product_id <> -1
         ORDER BY product_id
     """
 
-    event_columns = (*EVENT_COLUMNS, timestamp_column)
     events_query = f"""
-        SELECT {", ".join(event_columns)}
-        FROM {schema}.{events_table}
-        WHERE is_bot = 0
-          AND product_id <> -1
-        ORDER BY {timestamp_column}, user_key, product_id, event_type_key
+        SELECT f.user_key, f.product_id,
+               CASE d.event_type_name WHEN 'view' THEN 1 WHEN 'cart' THEN 2 ELSE 4 END AS event_type_key,
+               f.{timestamp_column}, f.user_session, f.event_price
+        FROM {schema}.{events_table} AS f
+        JOIN {schema}.dim_event_type AS d ON d.event_type_key = f.event_type_key
+        WHERE f.is_bot = 0 AND f.product_id <> -1
+          AND d.event_type_name IN ('view', 'cart', 'purchase')
+        ORDER BY f.{timestamp_column}, f.user_key, f.product_id, d.event_type_name
     """
     return products_query, events_query
 

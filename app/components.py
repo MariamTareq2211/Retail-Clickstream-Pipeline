@@ -276,7 +276,7 @@ def render_recommendation_grid(items: Iterable[dict[str, Any]]) -> str:
             f'<span style="width:{width:.1f}%"></span>'
             "</div>"
             '<div class="sic-rec__caption">'
-            f"<span>cosine {score:.3f}</span>"
+            f"<span>score {score:.3f}</span>"
             f"<span>{match:.0f}%</span>"
             "</div>"
             "</article>"
@@ -335,7 +335,7 @@ def render_recommendation_table(items: Iterable[dict[str, Any]]) -> str:
         "<th>Brand</th>"
         "<th class=\"sic-table__num\">Price</th>"
         "<th>Match</th>"
-        "<th class=\"sic-table__num\">Cosine</th>"
+        "<th class=\"sic-table__num\">Score</th>"
         "</tr></thead>"
     )
     return (

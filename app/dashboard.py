@@ -317,7 +317,7 @@ else:
                         "Category": item["category_path"],
                         "Brand": item["brand"],
                         "Price": item["price"],
-                        "Cosine": item["score"],
+                        "Score": item["score"],
                         "Match %": item["match_percent"],
                     }
                     for item in recommendations

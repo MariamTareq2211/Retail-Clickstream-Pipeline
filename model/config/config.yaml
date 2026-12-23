@@ -32,6 +32,7 @@ data:
   timestamp_column: "event_ts"
   required_product_columns:
     - product_id
+    - category_id
     - category_code
     - category_level1
     - category_level2
@@ -72,6 +73,7 @@ text:
     category_level2: "cat2"
     category_level3: "cat3"
     brand: "brand"
+    category_id: "cid"
   # 'Unknown' is a sentinel, not information: dropping it avoids a token that
   # every incomplete product would share. Set to false only for ablation runs.
   drop_unknown: true

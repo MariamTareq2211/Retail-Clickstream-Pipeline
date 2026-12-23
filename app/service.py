@@ -30,6 +30,7 @@ import pandas as pd
 import scipy.sparse as sp
 
 from app.config import DemoSettings
+from app.hybrid_rank import HybridRanker
 from model.config.config_schema import PipelineConfig, load_config
 from model.core.paths import resolve_path
 from model.core.persistence import load_json, load_parquet, load_sparse
@@ -290,6 +291,7 @@ class DemoState:
         }
 
         self.item_signal = item_matrix.getnnz(axis=1) > 0
+        self.hybrid = HybridRanker.load_if_exists(*seen_items.shape)
         self.profile_signal = profiles.getnnz(axis=1) > 0
 
         # --- Training interactions, sorted by user for O(log n) slices ----------
@@ -769,7 +771,10 @@ class DemoState:
         recommendations: list[Recommendation] = []
 
         if candidates.size:
-            scores = self._cached_scores(user_row)[candidates]
+            scores = self._cached_scores(user_row)
+            if self.hybrid is not None:
+                scores = self.hybrid.scores(user_row, scores, allowed)
+            scores = scores[candidates]
             take = min(int(top_k), int(candidates.size))
             # Stable sorting on candidate order (ascending catalogue row)
             # makes ties deterministic across identical requests.
