@@ -668,9 +668,9 @@ class DemoState:
         """Combine seen-item and business-rule filters into one boolean mask."""
         allowed = self.item_signal.copy()
 
-        seen_start = int(self.seen_items.indptr[user_row])
-        seen_end = int(self.seen_items.indptr[user_row + 1])
-        allowed[self.seen_items.indices[seen_start:seen_end]] = False
+        if user_row is not None:
+            start, end = self.seen_items.indptr[user_row], self.seen_items.indptr[user_row + 1]
+            allowed[self.seen_items.indices[start:end]] = False
 
         if category_level1 is not None:
             allowed &= self.cat1_codes == self._category_index(
@@ -751,13 +751,22 @@ class DemoState:
         self._validate_price_range(min_price, max_price)
 
         key = self._parse_user_key(user_key)
-        user_row = self._lookup_user_row(key)
-        if not bool(self.profile_signal[user_row]):
+        try:
+            user_row = self._lookup_user_row(key)
+        except UnknownUserError:
+            if self.hybrid is None:
+                raise
+            user_row = None  # cold start: popularity only
+        if user_row is not None and not bool(self.profile_signal[user_row]):
             raise EmptyProfileError(
                 "This user has a profile row but no interaction signal."
             )
 
-        profile = self._profile_for_row(user_row, key)
+        profile = (
+            ProfileSummary(str(key), 0, 0, 0, 0, {}, [], [], [])
+            if user_row is None
+            else self._profile_for_row(user_row, key)
+        )
         allowed = self._build_allowed(
             user_row,
             category_level1,
@@ -771,9 +780,12 @@ class DemoState:
         recommendations: list[Recommendation] = []
 
         if candidates.size:
-            scores = self._cached_scores(user_row)
-            if self.hybrid is not None:
-                scores = self.hybrid.scores(user_row, scores, allowed)
+            if user_row is None:
+                scores = self.hybrid.popularity_scores(allowed)
+            else:
+                scores = self._cached_scores(user_row)
+                if self.hybrid is not None:
+                    scores = self.hybrid.scores(user_row, scores, allowed)
             scores = scores[candidates]
             take = min(int(top_k), int(candidates.size))
             # Stable sorting on candidate order (ascending catalogue row)

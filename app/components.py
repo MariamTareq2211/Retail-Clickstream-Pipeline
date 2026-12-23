@@ -7,6 +7,9 @@ Streamlit server.
 
 from __future__ import annotations
 
+import csv
+from pathlib import Path
+
 from html import escape
 from typing import Any, Iterable
 
@@ -43,7 +46,7 @@ def render_sidebar_brand() -> str:
         '<div class="sic-logo">SIC</div>'
         "<div>"
         '<div class="sic-side-title">Recommender</div>'
-        '<div class="sic-side-sub">Content-based demo console</div>'
+        '<div class="sic-side-sub">Hybrid recommender console</div>'
         "</div>"
         "</div>"
     )
@@ -74,9 +77,9 @@ def render_hero(meta: dict[str, Any], online: bool) -> str:
         "</div>"
         '<h1 class="sic-hero__title">Find the next product worth your attention.</h1>'
         '<p class="sic-hero__subtitle">'
-        "A content-based recommender that blends product text and price into a "
-        "single cosine profile. Recommendations are ranked from a time-decayed "
-        "weighted centroid of each shopper's recent clicks, carts and purchases."
+        "A hybrid recommender that fuses content similarity, item-to-item "
+        "collaborative filtering and the last 24 hours of popularity. "
+        "New shoppers see the popular products."
         "</p>"
         '<div class="sic-badges">'
         f'<span class="sic-badge sic-badge--accent">{label}</span>'
@@ -96,6 +99,13 @@ def render_kpis(meta: dict[str, Any]) -> str:
     scored = evaluation.get("scored_users")
     recall = at_ten.get("recall")
     hit_rate = at_ten.get("hit_rate")
+    source = "Hidden test"
+    table = Path(__file__).resolve().parents[1] / "model/artifacts/module3/baseline_comparison_after.csv"
+    if table.exists():
+        with table.open(encoding="utf-8") as handle:
+            rows = {row[""]: row for row in csv.DictReader(handle)}
+        recall, hit_rate = float(rows["hybrid"]["recall"]) / 100, float(rows["hybrid"]["hit"]) / 100
+        source, scored = "Hybrid, test sample", 15000
 
     cards = [
         (
@@ -111,7 +121,7 @@ def render_kpis(meta: dict[str, Any]) -> str:
         (
             "Recall@10",
             f"{recall * 100:.2f}%" if recall is not None else "—",
-            f"Hidden test · {format_int(scored)} scored users",
+            f"{source} · {format_int(scored)} scored users",
         ),
         (
             "HitRate@10",

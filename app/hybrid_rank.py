@@ -63,6 +63,13 @@ class HybridRanker:
             raise ValueError("Hybrid artefacts are stale: rebuild them after training.")
         return ranker
 
+    def popularity_scores(self, allowed):
+        """Cold-start fallback: most popular allowed items, scored in (0, 1]."""
+        out = np.zeros(len(allowed))
+        ranked = self.popular[allowed[self.popular]][:POOL]
+        out[ranked] = 10 / (10 + np.arange(len(ranked)))
+        return out
+
     def scores(self, user_row, content, allowed):
         """Dense score vector in [0, 1]; zero means not recommended."""
         cf = (self.W[user_row] @ self.S).tocsr()
