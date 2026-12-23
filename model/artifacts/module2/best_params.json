@@ -3,21 +3,21 @@
   "model": "decayed",
   "metric": "recall",
   "k": 10,
-  "best_value": 0.034013,
-  "best_trial": 5,
+  "best_value": 0.039477,
+  "best_trial": 9,
   "parameters": {
     "max_features": 4000,
     "ngram_range": [
       1,
-      2
+      1
     ],
-    "min_df": 3,
-    "price_weight": 0.050872,
-    "decay_rate_per_hour": 0.0825648,
-    "count_transform": "raw",
+    "min_df": 2,
+    "price_weight": 0.832208,
+    "decay_rate_per_hour": 0.11259801,
+    "count_transform": "log1p",
     "event_weights": {
-      "1": 0.218561,
-      "2": 1.76313,
+      "1": 0.022138,
+      "2": 0.050461,
       "4": 1.0
     }
   },

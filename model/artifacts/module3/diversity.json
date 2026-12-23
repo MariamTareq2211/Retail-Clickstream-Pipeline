@@ -1,10 +1,10 @@
 {
   "users": 5000,
-  "intra_list_diversity": 0.035733,
-  "catalogue_coverage": 0.22631,
-  "mean_distinct_categories": 1.02,
-  "mean_category_ratio": 0.051,
-  "mean_distinct_brands": 2.1404,
-  "mean_brand_ratio": 0.10702,
-  "novelty_bits": 16.555819
+  "intra_list_diversity": 0.008118,
+  "catalogue_coverage": 0.220282,
+  "mean_distinct_categories": 1.0336,
+  "mean_category_ratio": 0.05168,
+  "mean_distinct_brands": 1.6372,
+  "mean_brand_ratio": 0.08186,
+  "novelty_bits": 16.767384
 }

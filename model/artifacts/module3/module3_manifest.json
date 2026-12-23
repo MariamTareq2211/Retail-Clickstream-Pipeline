@@ -1,74 +1,74 @@
 {
   "stage": "module3_predict",
-  "created_at": "2026-12-23T11:55:00.645269+00:00",
+  "created_at": "2026-12-23T12:33:23.987102+00:00",
   "config_fingerprint": "ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e387bfc51b",
   "module2_config_fingerprint": "ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e387bfc51b",
   "module1_config_fingerprint": "ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e387bfc51b",
   "seed": 42,
   "evaluation_split": "test",
   "selected_model": "decayed",
-  "scored_users": 60374,
-  "users_sampled": 70739,
+  "scored_users": 69018,
+  "users_sampled": 79513,
   "recommendation_users_exported": 5000,
   "recommendation_rows": 100000,
   "metrics": {
     "5": {
       "k": 5,
-      "users": 60374,
-      "hit_rate": 0.040348,
-      "recall": 0.019307,
-      "precision": 0.00961,
-      "mrr": 0.021382,
-      "coverage": 0.355797
+      "users": 69018,
+      "hit_rate": 0.037758,
+      "recall": 0.01778,
+      "precision": 0.008966,
+      "mrr": 0.020424,
+      "coverage": 0.385127
     },
     "10": {
       "k": 10,
-      "users": 60374,
-      "hit_rate": 0.062676,
-      "recall": 0.030848,
-      "precision": 0.00825,
-      "mrr": 0.024317,
-      "coverage": 0.505687
+      "users": 69018,
+      "hit_rate": 0.057347,
+      "recall": 0.028499,
+      "precision": 0.007533,
+      "mrr": 0.023005,
+      "coverage": 0.527591
     },
     "20": {
       "k": 20,
-      "users": 60374,
-      "hit_rate": 0.095786,
-      "recall": 0.049931,
-      "precision": 0.007169,
-      "mrr": 0.026579,
-      "coverage": 0.663557
+      "users": 69018,
+      "hit_rate": 0.087977,
+      "recall": 0.046375,
+      "precision": 0.006465,
+      "mrr": 0.025105,
+      "coverage": 0.670012
     }
   },
   "diversity": {
     "users": 5000,
-    "intra_list_diversity": 0.035733,
-    "catalogue_coverage": 0.22631,
-    "mean_distinct_categories": 1.02,
-    "mean_category_ratio": 0.051,
-    "mean_distinct_brands": 2.1404,
-    "mean_brand_ratio": 0.10702,
-    "novelty_bits": 16.555819
+    "intra_list_diversity": 0.008118,
+    "catalogue_coverage": 0.220282,
+    "mean_distinct_categories": 1.0336,
+    "mean_category_ratio": 0.05168,
+    "mean_distinct_brands": 1.6372,
+    "mean_brand_ratio": 0.08186,
+    "novelty_bits": 16.767384
   },
   "timings_seconds": {
-    "load": 2.529,
-    "select": 13.064,
-    "rank": 392.419,
-    "evaluate": 17.902,
-    "diversity": 4.149
+    "load": 1.996,
+    "select": 17.105,
+    "rank": 446.766,
+    "evaluate": 21.237,
+    "diversity": 4.308
   },
   "artifacts": [
     {
       "file": "recommendations.parquet",
-      "sha256": "62dbbac26a727c28d486b0c4d22e6fb661970edc7e7ff23003416640ab4627d3"
+      "sha256": "e3a8bb3b4fb9887a64bde32bb02a800f30dc789000b6c014ac8e2f4c91bcea88"
     },
     {
       "file": "evaluation.json",
-      "sha256": "b5c89a9d5360453c3b75ad4b4e5dd48ffb9f25ac1fa1ddbffa7289d30eec5232"
+      "sha256": "8b084b08c112b07fd61a8e93acee67fd5109c2df5a34fa8435ba15483508ee90"
     },
     {
       "file": "diversity.json",
-      "sha256": "010ef1294436553e97f0303c2b8f6747e0a982f7682ef7a34d76e7a0ea2f5181"
+      "sha256": "2edcae04262ed83a83e5af274b831cff438267bf45baedbe8d494cf77e45764b"
     }
   ],
   "environment": {

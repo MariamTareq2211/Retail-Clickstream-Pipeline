@@ -1,24 +1,24 @@
 {
   "stage": "module1_preprocess",
-  "created_at": "2026-12-23T00:49:50.858994+00:00",
+  "created_at": "2026-12-23T12:12:38.303655+00:00",
   "config_fingerprint": "ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e387bfc51b",
   "seed": 42,
   "catalogue_products": 117286,
-  "train_products_with_interactions": 106481,
+  "train_products_with_interactions": 108982,
   "timestamp_column": "event_ts",
   "timings_seconds": {
-    "load": 11.665,
-    "validate": 8.331,
-    "deduplicate": 29.196,
-    "split": 25.548,
-    "text_features": 5.923,
-    "price_features": 0.034,
-    "fuse_features": 0.067
+    "load": 17.115,
+    "validate": 9.78,
+    "deduplicate": 38.309,
+    "split": 34.459,
+    "text_features": 6.854,
+    "price_features": 0.04,
+    "fuse_features": 0.077
   },
   "artifacts": [
     {
       "file": "item_matrix.npz",
-      "sha256": "7062b090edc0c168ee12a24658d16dc36eb349997d6680ac35322c2eecc1e333"
+      "sha256": "86c52a98b339ffb4acb4f36bbce1998b1433524d154c597628d8cb1de16d6227"
     },
     {
       "file": "item_index.parquet",
@@ -26,11 +26,11 @@
     },
     {
       "file": "tfidf_vectorizer.joblib",
-      "sha256": "9eb1855dfd9a467838ad258abff50a1ed974f6c5e6f2788adbb8ae35f68c71dc"
+      "sha256": "f5675f52734d5138bf474ad5669b63ec09d43293f847a4714880e44a0e589f06"
     },
     {
       "file": "price_transformer.joblib",
-      "sha256": "9960b301b8eb781771f7ae90a8572742dd811752aa9c662b12ca4d83872b287b"
+      "sha256": "51e62ffa7d3d304f4aa5d9ab0415a01db01a42ed1db02b3754f2080d66dd5909"
     }
   ],
   "environment": {

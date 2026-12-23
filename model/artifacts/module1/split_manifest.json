@@ -1,10 +1,10 @@
 {
   "deduplication": {
     "grain": "timestamped",
-    "rows_in": 8248717,
-    "rows_out": 8248106,
-    "rows_removed": 611,
-    "duplicate_ratio": 7.4e-05,
+    "rows_in": 9220228,
+    "rows_out": 9219493,
+    "rows_removed": 735,
+    "duplicate_ratio": 8e-05,
     "mean_interaction_count": 1.0001,
     "max_interaction_count": 5,
     "p99_interaction_count": 1.0
@@ -18,72 +18,72 @@
     },
     "cutoffs": {
       "mode": "quantile",
-      "train_end": "2019-10-05T18:10:46+00:00",
-      "val_end": "2019-10-06T18:15:31+00:00"
+      "train_end": "2019-10-06T10:38:54+00:00",
+      "val_end": "2019-10-07T14:24:06+00:00"
     },
     "splits": {
       "train": {
-        "events": 5773660,
-        "share_of_events_pct": 69.9998,
-        "users": 709231,
-        "items": 106481,
+        "events": 6453633,
+        "share_of_events_pct": 69.9999,
+        "users": 774827,
+        "items": 108982,
         "start": "2019-10-01T00:00:00+00:00",
-        "end": "2019-10-05T18:10:45+00:00",
+        "end": "2019-10-06T10:38:53+00:00",
         "event_type_share_pct": {
-          "1": 94.5724,
-          "2": 3.0286,
-          "4": 2.399
+          "1": 94.6138,
+          "2": 3.0449,
+          "4": 2.3413
         }
       },
       "val": {
-        "events": 1237212,
+        "events": 1382921,
         "share_of_events_pct": 15.0,
-        "users": 191138,
-        "items": 67025,
-        "start": "2019-10-05T18:10:46+00:00",
-        "end": "2019-10-06T18:15:30+00:00",
+        "users": 221114,
+        "items": 71538,
+        "start": "2019-10-06T10:38:54+00:00",
+        "end": "2019-10-07T14:24:05+00:00",
         "event_type_share_pct": {
-          "1": 95.4115,
-          "2": 2.9054,
-          "4": 1.6831
+          "1": 95.8818,
+          "2": 2.3322,
+          "4": 1.7861
         }
       },
       "test": {
-        "events": 1237234,
+        "events": 1382939,
         "share_of_events_pct": 15.0002,
-        "users": 197717,
-        "items": 70295,
-        "start": "2019-10-06T18:15:31+00:00",
-        "end": "2019-10-07T23:59:59+00:00",
+        "users": 228075,
+        "items": 69819,
+        "start": "2019-10-07T14:24:06+00:00",
+        "end": "2019-10-08T15:42:15+00:00",
         "event_type_share_pct": {
-          "1": 96.3873,
-          "2": 1.8892,
-          "4": 1.7234
+          "1": 96.9427,
+          "2": 1.4058,
+          "4": 1.6514
         }
       }
     },
     "cold_start_vs_train": {
       "val": {
-        "users_unseen_in_train": 117028,
-        "users_unseen_in_train_pct": 61.227,
-        "items_unseen_in_train": 4317,
-        "items_unseen_in_train_pct": 6.4409,
-        "events_on_unseen_items_pct": 0.613,
-        "events_on_unseen_users_pct": 51.1032
+        "users_unseen_in_train": 131938,
+        "users_unseen_in_train_pct": 59.6697,
+        "items_unseen_in_train": 4808,
+        "items_unseen_in_train_pct": 6.7209,
+        "events_on_unseen_items_pct": 0.6729,
+        "events_on_unseen_users_pct": 49.5519
       },
       "test": {
-        "users_unseen_in_train": 126978,
-        "users_unseen_in_train_pct": 64.2221,
-        "items_unseen_in_train": 5996,
-        "items_unseen_in_train_pct": 8.5298,
-        "events_on_unseen_items_pct": 1.1118,
-        "events_on_unseen_users_pct": 55.4877
+        "users_unseen_in_train": 148562,
+        "users_unseen_in_train_pct": 65.1373,
+        "items_unseen_in_train": 3609,
+        "items_unseen_in_train_pct": 5.1691,
+        "events_on_unseen_items_pct": 0.9402,
+        "events_on_unseen_users_pct": 56.1807
       }
     },
     "integrity": {
       "temporally_disjoint": true,
-      "train_end_observed": "2019-10-05T18:10:45+00:00",
-      "val_start_observed": "2019-10-05T18:10:46+00:00"
+      "train_end_observed": "2019-10-06T10:38:53+00:00",
+      "val_start_observed": "2019-10-06T10:38:54+00:00"
     }
   },
   "validation": {
@@ -185,7 +185,7 @@
         {
           "name": "row_count",
           "status": "pass",
-          "detail": "8,248,717 raw interaction rows."
+          "detail": "9,220,228 raw interaction rows."
         },
         {
           "name": "null_user_key",
@@ -210,7 +210,7 @@
         {
           "name": "exact_duplicate_rows",
           "status": "pass",
-          "detail": "611 exact duplicates (0.01%), collapsed by the deduplication stage."
+          "detail": "735 exact duplicates (0.01%), collapsed by the deduplication stage."
         },
         {
           "name": "referential_integrity",
@@ -220,17 +220,17 @@
         {
           "name": "event_type_distribution",
           "status": "pass",
-          "detail": "1: 94.97%, 2: 2.84%, 4: 2.19%"
+          "detail": "1: 95.15%, 2: 2.69%, 4: 2.15%"
         },
         {
           "name": "timestamp_range",
           "status": "pass",
-          "detail": "2019-10-01 00:00:00+00:00 -> 2019-10-07 23:59:59+00:00 (UTC)."
+          "detail": "2019-10-01 00:00:00+00:00 -> 2019-10-08 15:42:15+00:00 (UTC)."
         },
         {
           "name": "unique_users_products",
           "status": "pass",
-          "detail": "940,424 users, 115,543 products."
+          "detail": "1,039,921 users, 115,763 products."
         }
       ]
     }

@@ -40,29 +40,29 @@
       {
         "model": "decayed",
         "label": "Model 3 - Time-Decayed Weighted Centroid",
-        "recall_mean": 0.029826,
-        "recall_std": 0.003652,
-        "hit_rate_mean": 0.059073,
-        "overall_recall": 0.030076,
-        "overall_hit_rate": 0.064772
+        "recall_mean": 0.029975,
+        "recall_std": 0.003738,
+        "hit_rate_mean": 0.056952,
+        "overall_recall": 0.029692,
+        "overall_hit_rate": 0.062585
       },
       {
         "model": "weighted",
         "label": "Model 2 - Interaction-Weighted Centroid",
-        "recall_mean": 0.029091,
-        "recall_std": 0.003142,
-        "hit_rate_mean": 0.057297,
-        "overall_recall": 0.029571,
-        "overall_hit_rate": 0.062846
+        "recall_mean": 0.028631,
+        "recall_std": 0.002933,
+        "hit_rate_mean": 0.054001,
+        "overall_recall": 0.028389,
+        "overall_hit_rate": 0.059126
       },
       {
         "model": "unweighted",
         "label": "Model 1 - Unweighted Centroid",
-        "recall_mean": 0.026144,
-        "recall_std": 0.002651,
-        "hit_rate_mean": 0.050764,
-        "overall_recall": 0.026904,
-        "overall_hit_rate": 0.056184
+        "recall_mean": 0.025933,
+        "recall_std": 0.00337,
+        "hit_rate_mean": 0.049436,
+        "overall_recall": 0.025778,
+        "overall_hit_rate": 0.054058
       }
     ],
     "winner": "decayed"
@@ -70,96 +70,96 @@
   "winner_overall": {
     "5": {
       "k": 5,
-      "users": 12459,
-      "hit_rate": 0.043182,
-      "recall": 0.018612,
-      "precision": 0.010274,
-      "mrr": 0.023003,
-      "coverage": 0.138158
+      "users": 12431,
+      "hit_rate": 0.039337,
+      "recall": 0.017423,
+      "precision": 0.009171,
+      "mrr": 0.021122,
+      "coverage": 0.138593
     },
     "10": {
       "k": 10,
-      "users": 12459,
-      "hit_rate": 0.064772,
-      "recall": 0.030076,
-      "precision": 0.00858,
-      "mrr": 0.025758,
-      "coverage": 0.221501
+      "users": 12431,
+      "hit_rate": 0.062585,
+      "recall": 0.029692,
+      "precision": 0.007972,
+      "mrr": 0.024144,
+      "coverage": 0.221186
     },
     "20": {
       "k": 20,
-      "users": 12459,
-      "hit_rate": 0.099847,
-      "recall": 0.050475,
-      "precision": 0.007661,
-      "mrr": 0.028178,
-      "coverage": 0.331003
+      "users": 12431,
+      "hit_rate": 0.100716,
+      "recall": 0.050687,
+      "precision": 0.007196,
+      "mrr": 0.026784,
+      "coverage": 0.329758
     }
   },
   "winner_stability": {
     "5": {
-      "hit_rate_mean": 0.039226,
-      "hit_rate_std": 0.004068,
-      "recall_mean": 0.018221,
-      "recall_std": 0.002555,
-      "precision_mean": 0.009238,
-      "precision_std": 0.000947,
-      "mrr_mean": 0.020971,
-      "mrr_std": 0.00253,
-      "coverage_mean": 0.0737,
-      "coverage_std": 0.001796
+      "hit_rate_mean": 0.035666,
+      "hit_rate_std": 0.005937,
+      "recall_mean": 0.017454,
+      "recall_std": 0.002962,
+      "precision_mean": 0.008236,
+      "precision_std": 0.001551,
+      "mrr_mean": 0.019124,
+      "mrr_std": 0.003228,
+      "coverage_mean": 0.074007,
+      "coverage_std": 0.002951
     },
     "10": {
-      "hit_rate_mean": 0.059073,
-      "hit_rate_std": 0.005651,
-      "recall_mean": 0.029826,
-      "recall_std": 0.003652,
-      "precision_mean": 0.007703,
-      "precision_std": 0.000715,
-      "mrr_mean": 0.023502,
-      "mrr_std": 0.002758,
-      "coverage_mean": 0.123851,
-      "coverage_std": 0.002898
+      "hit_rate_mean": 0.056952,
+      "hit_rate_std": 0.007218,
+      "recall_mean": 0.029975,
+      "recall_std": 0.003738,
+      "precision_mean": 0.00714,
+      "precision_std": 0.000996,
+      "mrr_mean": 0.02189,
+      "mrr_std": 0.003324,
+      "coverage_mean": 0.124488,
+      "coverage_std": 0.004575
     },
     "20": {
-      "hit_rate_mean": 0.091625,
-      "hit_rate_std": 0.008377,
-      "recall_mean": 0.049911,
-      "recall_std": 0.004901,
-      "precision_mean": 0.006842,
-      "precision_std": 0.000726,
-      "mrr_mean": 0.025742,
-      "mrr_std": 0.002963,
-      "coverage_mean": 0.197355,
-      "coverage_std": 0.004336
+      "hit_rate_mean": 0.092537,
+      "hit_rate_std": 0.007828,
+      "recall_mean": 0.051105,
+      "recall_std": 0.005615,
+      "precision_mean": 0.006447,
+      "precision_std": 0.000775,
+      "mrr_mean": 0.024349,
+      "mrr_std": 0.003395,
+      "coverage_mean": 0.198992,
+      "coverage_std": 0.007801
     }
   },
   "parameters": {
     "max_features": 4000,
     "ngram_range": [
       1,
-      2
+      1
     ],
-    "min_df": 3,
-    "price_weight": 0.050872,
-    "decay_rate_per_hour": 0.0825648,
-    "count_transform": "raw",
+    "min_df": 2,
+    "price_weight": 0.832208,
+    "decay_rate_per_hour": 0.11259801,
+    "count_transform": "log1p",
     "event_weights": {
-      "1": 0.218561,
-      "2": 1.76313,
+      "1": 0.022138,
+      "2": 0.050461,
       "4": 1.0
     }
   },
   "decay": {
-    "rate_per_hour": 0.08256480130476138,
-    "half_life_hours": 8.3952,
-    "weight_after_1h": 0.920752,
-    "weight_after_24h": 0.137855,
-    "weight_after_168h": 1e-06
+    "rate_per_hour": 0.11259801273001342,
+    "half_life_hours": 6.1559,
+    "weight_after_1h": 0.89351,
+    "weight_after_24h": 0.067048,
+    "weight_after_168h": 0.0
   },
-  "feature_dimension": 4001,
+  "feature_dimension": 2788,
   "catalogue_items": 117286,
-  "profile_users": 709231,
+  "profile_users": 774827,
   "evaluation": {
     "k_values": [
       5,

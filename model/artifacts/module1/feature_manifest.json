@@ -1,12 +1,12 @@
 {
   "text": {
-    "vocabulary_size": 2775,
-    "train_documents": 106481,
-    "train_documents_with_text": 106469,
+    "vocabulary_size": 2787,
+    "train_documents": 108982,
+    "train_documents_with_text": 108969,
     "zero_text_rows_catalogue": 26,
     "zero_text_rows_catalogue_pct": 0.0222,
-    "zero_text_rows_train": 16,
-    "matrix_nnz": 343469,
+    "zero_text_rows_train": 17,
+    "matrix_nnz": 343496,
     "most_common_tokens": [
       "cat1_electronics",
       "cat1_appliances",
@@ -40,28 +40,28 @@
     }
   },
   "price": {
-    "impute_value": 77.22,
+    "impute_value": 77.14,
     "log_transform": true,
     "scaler_center": null,
-    "scaler_scale": 1.9040776293318236,
-    "train_products": 106481,
+    "scaler_scale": 1.9079353411818243,
+    "train_products": 108982,
     "train_missing_prices": 0,
     "negative_values_clipped": 0,
     "scaler_centering": false,
     "raw_min": 0.79,
-    "raw_median": 77.22,
+    "raw_median": 77.14,
     "raw_max": 2574.07
   },
   "item_matrix": {
     "items": 117286,
-    "features": 2776,
-    "text_features": 2775,
-    "nnz": 460755,
-    "density": 0.00141516,
+    "features": 2788,
+    "text_features": 2787,
+    "nnz": 460782,
+    "density": 0.00140915,
     "zero_rows": 0,
     "zero_rows_pct": 0.0,
-    "mean_nnz_per_row": 3.9285,
-    "mean_price_share": 0.373476,
+    "mean_nnz_per_row": 3.9287,
+    "mean_price_share": 0.372617,
     "price_weight": 0.35,
     "row_normalised": true
   }
