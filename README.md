@@ -193,3 +193,9 @@ streamlit run app/dashboard.py --server.port 8501
 2. **User Profile Breakdown**: Displays historical interaction counts (views, carts, purchases), top categories, and preferred brands for any selected user key.
 3. **Interactive Filter Controls**: Dynamic filtering by Department, Category, Brand, and Price range executed directly during top-$K$ inference.
 4. **Latency Tracking**: Displays sub-second inference response times (typically $15-30$ milliseconds per query).
+
+---
+## Author
+
+**Youssef Mahmoud Abu Ali** — Machine Learning
+Dataset: REES46 eCommerce Clickstream
