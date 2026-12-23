@@ -18,6 +18,7 @@
     "timestamp_column": "event_ts",
     "required_product_columns": [
       "product_id",
+      "category_id",
       "category_code",
       "category_level1",
       "category_level2",
@@ -48,7 +49,8 @@
       "category_level1": "cat1",
       "category_level2": "cat2",
       "category_level3": "cat3",
-      "brand": "brand"
+      "brand": "brand",
+      "category_id": "cid"
     },
     "drop_unknown": true,
     "unknown_value": "Unknown",

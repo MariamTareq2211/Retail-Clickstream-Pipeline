@@ -10,7 +10,7 @@ __pycache__/
 .pytest_cache/
 
 # Large Datasets & Raw Logs (Don't push gigabytes to Git)
-/data/
+/data/
 model/artifacts_before/
 *.csv
 *.parquet

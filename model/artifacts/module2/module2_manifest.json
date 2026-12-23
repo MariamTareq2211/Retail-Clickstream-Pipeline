@@ -1,8 +1,8 @@
 {
   "stage": "module2_train",
-  "created_at": "2026-10-29T00:42:18.514128+00:00",
-  "config_fingerprint": "e7e9ed3c238fc12d33a2de98ff71600287bd7299d2be72479b4d9a425df2091d",
-  "module1_config_fingerprint": "30b2b1c6ce2db62c75538a06bdc903ed46f612d509fb2aa2ec80d04d4cffbf64",
+  "created_at": "2026-12-23T01:01:11.577265+00:00",
+  "config_fingerprint": "ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e387bfc51b",
+  "module1_config_fingerprint": "ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e387bfc51b",
   "seed": 42,
   "selected_model": "decayed",
   "tuned": true,
@@ -10,27 +10,27 @@
   "catalogue_items": 117286,
   "feature_dimension": 4001,
   "timings_seconds": {
-    "load": 3.144,
-    "benchmark": 321.912,
-    "tune": 434.817,
-    "rebuild": 11.694
+    "load": 4.286,
+    "benchmark": 275.315,
+    "tune": 367.228,
+    "rebuild": 12.716
   },
   "artifacts": [
     {
       "file": "item_matrix.npz",
-      "sha256": "37ccc51d03a813d1b389d41e36ef6d30087378305c1b2a522f205387a41943ad"
+      "sha256": "48a61e12ac8c16d3d84e40bc460853763e7f5e7592ec9f437a5997befb53bb18"
     },
     {
       "file": "profiles.npz",
-      "sha256": "3ecbdc54bd625b73a2e8cc6725795c4e755697472b252c9754ed3fd2658971fe"
+      "sha256": "ee6dc48b2c0649f4cf75442ded9f25257c9f4a1e8f42a17111d981de042b1583"
     },
     {
       "file": "seen_items.npz",
-      "sha256": "3bb7d06516cee1167f70b8882ae865dfd6a4671d0910031bebaa605b8c9ae37a"
+      "sha256": "a96be6fdc8686dcacbfddbb5e93839954d1e3ab4f241863e88d106b930bcf2c6"
     },
     {
       "file": "item_index.parquet",
-      "sha256": "d02b1c71b7fa42385314538c56b1c70ab55643a34bb0ce8ae38848171c270eb7"
+      "sha256": "36eafd732fb3d0f14d28a564b45975b8d794af60527e760d6426ad046f9a92c7"
     },
     {
       "file": "user_index.parquet",

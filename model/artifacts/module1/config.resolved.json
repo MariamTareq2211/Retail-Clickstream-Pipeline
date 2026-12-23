@@ -6,7 +6,9 @@
     "artifacts": "model/artifacts/module1",
     "reports": "model/reports/module1",
     "artifacts_module2": "model/artifacts/module2",
-    "reports_module2": "model/reports/module2"
+    "reports_module2": "model/reports/module2",
+    "artifacts_module3": "model/artifacts/module3",
+    "reports_module3": "model/reports/module3"
   },
   "logging": {
     "level": "INFO",
@@ -16,6 +18,7 @@
     "timestamp_column": "event_ts",
     "required_product_columns": [
       "product_id",
+      "category_id",
       "category_code",
       "category_level1",
       "category_level2",
@@ -46,7 +49,8 @@
       "category_level1": "cat1",
       "category_level2": "cat2",
       "category_level3": "cat3",
-      "brand": "brand"
+      "brand": "brand",
+      "category_id": "cid"
     },
     "drop_unknown": true,
     "unknown_value": "Unknown",
@@ -87,13 +91,13 @@
   },
   "benchmark": {
     "k": 10,
-    "max_users": 30000,
+    "max_users": 15000,
     "stability_windows": 3
   },
   "tuning": {
     "enabled": true,
-    "n_trials": 20,
-    "max_users": 8000,
+    "n_trials": 12,
+    "max_users": 5000,
     "timeout_seconds": 1800,
     "metric": "recall",
     "study_name": "module2_centroid",
@@ -153,5 +157,13 @@
     "min_test_interactions": 1,
     "scoring_batch_size": 128,
     "exclude_seen_items": true
+  },
+  "module3": {
+    "evaluation_split": "test",
+    "max_users": 0,
+    "export_top_k": 20,
+    "export_users": 5000,
+    "compute_diversity": true,
+    "diversity_users": 5000
   }
 }
