@@ -1,6 +1,6 @@
 # Module 2 - Profiles, model selection and tuning
 
-Generated: 2026-12-23T01:01:11.580558+00:00
+Generated: 2026-12-23T11:44:34.680617+00:00
 Configuration fingerprint: `ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e387bfc51b`
 
 ## Benchmark protocol
@@ -55,7 +55,7 @@ Selection rule: max mean Recall@K, then mean HitRate@K, then min Recall std.
 
 ## Timings
 
-- load: 4.29s
-- benchmark: 275.31s
-- tune: 367.23s
-- rebuild: 12.72s
+- load: 3.83s
+- benchmark: 231.48s
+- tune: 370.87s
+- rebuild: 13.59s

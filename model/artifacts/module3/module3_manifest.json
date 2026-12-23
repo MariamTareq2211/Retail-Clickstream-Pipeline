@@ -1,6 +1,6 @@
 {
   "stage": "module3_predict",
-  "created_at": "2026-12-23T01:08:28.003933+00:00",
+  "created_at": "2026-12-23T11:55:00.645269+00:00",
   "config_fingerprint": "ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e387bfc51b",
   "module2_config_fingerprint": "ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e387bfc51b",
   "module1_config_fingerprint": "ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e387bfc51b",
@@ -51,11 +51,11 @@
     "novelty_bits": 16.555819
   },
   "timings_seconds": {
-    "load": 1.725,
-    "select": 13.677,
-    "rank": 391.649,
-    "evaluate": 20.817,
-    "diversity": 4.394
+    "load": 2.529,
+    "select": 13.064,
+    "rank": 392.419,
+    "evaluate": 17.902,
+    "diversity": 4.149
   },
   "artifacts": [
     {

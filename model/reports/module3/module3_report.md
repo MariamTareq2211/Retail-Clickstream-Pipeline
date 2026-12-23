@@ -1,6 +1,6 @@
 # Module 3 - Ranking and hidden-test evaluation
 
-Generated: 2026-12-23T01:08:28.014796+00:00
+Generated: 2026-12-23T11:55:00.656789+00:00
 Configuration fingerprint: `ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e387bfc51b`
 Selected model: **Model 3 - Time-Decayed Weighted Centroid**
 Module 2 fingerprint: `ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e387bfc51b`
@@ -54,8 +54,8 @@ Module 2 fingerprint: `ee42011ba582bcb8d6753f49a300d29592cfd21888ee7e623053e6e38
 
 ## Timings
 
-- load: 1.73s
-- select: 13.68s
-- rank: 391.65s
-- evaluate: 20.82s
-- diversity: 4.39s
+- load: 2.53s
+- select: 13.06s
+- rank: 392.42s
+- evaluate: 17.90s
+- diversity: 4.15s
