@@ -77,8 +77,8 @@ def render_hero(meta: dict[str, Any], online: bool) -> str:
         "</div>"
         '<h1 class="sic-hero__title">Find the next product worth your attention.</h1>'
         '<p class="sic-hero__subtitle">'
-        "A hybrid recommender that fuses content similarity, item-to-item "
-        "collaborative filtering and the last 24 hours of popularity. "
+        "A hybrid recommender that fuses content similarity, item-item CF, "
+        "EASE, a SASRec sequence model and the last 24 hours of popularity. "
         "New shoppers see the popular products."
         "</p>"
         '<div class="sic-badges">'

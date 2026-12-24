@@ -13,6 +13,8 @@ STEPS = [
     ["-m", "model.pipelines.module3_predict"],
     ["-c", "from app.hybrid_rank import build; build()"],
     ["-c", "from model import hybrid; hybrid.run().to_csv('model/artifacts/module3/baseline_comparison_after.csv')"],
+    ["-c", "from model import experiments; experiments.run()"],
+    ["-c", "from app.hybrid_rank import build_neural; build_neural()"],
 ]
 for step in STEPS[1 if "--skip-extract" in sys.argv else 0:]:
     print(">>>", " ".join(step), flush=True)
